@@ -6,14 +6,12 @@ describe('number formats', () => {
   it('rounds people up', () => {
     expect(formatPeople(62.5, 'en')).toBe('63');
     expect(formatPeople(1234567, 'en')).toBe('1,234,567');
-    expect(formatPeople(1234567, 'de')).toBe('1.234.567');
   });
 
   it('drops trailing zeros on cards and hides floating-point errors', () => {
     expect(formatShare(0.2 * 0.4 * 100, 'en')).toBe('8%');
     expect(formatShare(12.5, 'en')).toBe('12.5%');
     expect(formatShare(12.5, 'bg')).toBe('12,5%');
-    expect(formatShare(12.5, 'de')).toBe('12,5%');
   });
 
   it('always shows two decimals on sliders', () => {
@@ -28,7 +26,5 @@ describe('messages', () => {
     expect(MESSAGES.bg.monthNumber(3)).toBe('Месец №3');
     expect(MESSAGES.en.people('20')).toBe('20 people');
     expect(MESSAGES.bg.people('20')).toBe('20 души');
-    expect(MESSAGES.de.monthNumber(3)).toBe('Monat 3');
-    expect(MESSAGES.de.people('20')).toBe('20 Personen');
   });
 });

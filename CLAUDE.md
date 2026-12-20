@@ -37,7 +37,7 @@ There is no linter.
 
 - All formulas and validation live in `src/domain/calculator.ts`, which must not import React. Components only display what they receive.
 - Values stay unrounded until they are shown. Round people only through `formatPeople` or `roundPeople`, which round up and ignore floating-point errors.
-- Every visible text goes in `src/i18n/messages.ts` in every language, and in the table in `docs/ui.md`.
+- Every visible text goes in `src/i18n/messages.ts` in both languages, and in the table in `docs/ui.md`.
 - The chart is hand-written SVG. Do not add a chart library (decision 10).
 
 ## Branches
