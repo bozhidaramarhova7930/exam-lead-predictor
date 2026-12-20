@@ -38,12 +38,6 @@ export function TrophyIcon() {
   );
 }
 
-/** Flags made of three equal horizontal stripes, from top to bottom. */
-const THREE_STRIPES: Record<Exclude<Language, 'en'>, string[]> = {
-  bg: ['#fff', '#00966e', '#d62612'],
-  de: ['#000', '#dd0000', '#ffce00'],
-};
-
 /** Drawn as SVG because Windows does not show flag emoji. */
 export function Flag({ language }: { language: Language }) {
   return (
@@ -57,9 +51,11 @@ export function Flag({ language }: { language: Language }) {
           <rect width="9" height={(12 / 7) * 4} fill="#3c4a86" />
         </>
       ) : (
-        THREE_STRIPES[language].map((color, index) => (
-          <rect key={color} y={index * 4} width="20" height="4" fill={color} />
-        ))
+        <>
+          <rect width="20" height="4" fill="#fff" />
+          <rect y="4" width="20" height="4" fill="#00966e" />
+          <rect y="8" width="20" height="4" fill="#d62612" />
+        </>
       )}
     </svg>
   );

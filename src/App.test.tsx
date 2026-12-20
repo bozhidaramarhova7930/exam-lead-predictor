@@ -93,18 +93,6 @@ describe('App', () => {
     expect(card('Потенциални клиенти')).toBe('20');
   });
 
-  it('switches to German, including error messages', () => {
-    change('Language', 'de');
-
-    expect(document.documentElement.lang).toBe('de');
-    expect([card('Interessenten'), card('Leads'), card('Kunden')]).toEqual(['125', '25', '10']);
-    change('Antwortquote der Leads', '50');
-    expect(card('Leads')).toBe('20');
-
-    change('Durchschn. Bestellwert', '0');
-    expect(screen.getByRole('alert').textContent).toBe('Geben Sie eine Zahl größer als 0 ein');
-  });
-
   it('changes only the symbol when the currency changes', () => {
     change('Currency', 'EUR');
 

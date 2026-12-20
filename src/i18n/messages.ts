@@ -2,13 +2,12 @@
 
 import type { ErrorCode } from '../domain/calculator';
 
-export type Language = 'en' | 'bg' | 'de';
+export type Language = 'en' | 'bg';
 export type Currency = 'USD' | 'EUR';
 
 export const LANGUAGES: Record<Language, string> = {
   en: 'English',
   bg: 'Български',
-  de: 'Deutsch',
 };
 
 export const CURRENCY_SYMBOLS: Record<Currency, string> = {
@@ -89,33 +88,6 @@ export const MESSAGES: Record<Language, Messages> = {
       mustNotBeNegative: 'Въведете 0 или повече',
       mustBePositive: 'Въведете число, по-голямо от 0',
       invalidRate: 'Въведете число, по-голямо от 0',
-    },
-  },
-  de: {
-    language: 'Sprache',
-    currency: 'Währung',
-    currencies: { USD: 'US-Dollar', EUR: 'Euro' },
-    campaignStart: 'Kampagnenbeginn',
-    campaignEnd: 'Kampagnenende',
-    totalRevenue: 'Gesamtumsatz',
-    averageOrderValue: 'Durchschn. Bestellwert',
-    leadResponseRate: 'Antwortquote der Leads',
-    prospectResponseRate: 'Antwortquote der Interessenten',
-    prospects: 'Interessenten',
-    leads: 'Leads',
-    customers: 'Kunden',
-    months: 'Monate',
-    chartLabel: 'Benötigte Personen nach Monat',
-    monthNumber: (month) => `Monat ${month}`,
-    people: (count) => `${count} Personen`,
-    errors: {
-      invalidDate: 'Geben Sie ein gültiges Datum ein',
-      endNotAfterStart: 'Das Enddatum muss nach dem Startdatum liegen',
-      campaignTooLong: 'Die Kampagne kann höchstens 120 Monate dauern',
-      resultTooLarge: 'Diese Werte ergeben zu viele Personen für die Anzeige',
-      mustNotBeNegative: 'Geben Sie 0 oder mehr ein',
-      mustBePositive: 'Geben Sie eine Zahl größer als 0 ein',
-      invalidRate: 'Geben Sie eine Zahl größer als 0 ein',
     },
   },
 };

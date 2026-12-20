@@ -1,6 +1,6 @@
 # LeadPredictor
 
-A browser calculator that works backwards from a revenue target to the number of customers, leads and prospects a campaign needs, month by month. It is available in English, Bulgarian and German.
+A browser calculator that works backwards from a revenue target to the number of customers, leads and prospects a campaign needs, month by month. It is available in English and Bulgarian.
 
 ## Run it
 
