@@ -103,6 +103,7 @@ The Bulgarian text is a first draft for the project owner to review. The name Le
 | Months | Месеци |
 | Month #3 | Месец №3 |
 | 20 people | 20 души |
+| People needed by month (read by screen readers) | Необходими хора по месеци |
 | Enter a valid date | Въведете валидна дата |
 | The end date must be after the start date | Крайната дата трябва да е след началната |
 | The campaign can last up to 120 months | Кампанията може да продължи до 120 месеца |
