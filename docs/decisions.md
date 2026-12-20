@@ -35,6 +35,8 @@ Status is **Confirmed** (chosen by the project owner) or **Assumed** (a default 
 | 12 | Month length | 30 days | Confirmed | 2026-12-20 |
 | 13 | Fractions of people | Round up | Confirmed | 2026-12-20 |
 | 14 | Starting values | The values shown in the picture | Confirmed | 2026-12-20 |
+| 15 | Longest campaign | 120 months, about 10 years | Assumed | 2026-12-20 |
+| 16 | Very large results | Shown as an error instead of an inexact number | Assumed | 2026-12-20 |
 
 ## Out of scope
 
