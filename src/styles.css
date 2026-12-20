@@ -1,0 +1,550 @@
+/* Colors and sizes are specified in docs/ui.md. */
+
+:root {
+  --panel-from: #1a2334;
+  --panel-to: #232c3d;
+  --panel-border: #2c3544;
+  --input: #293545;
+  --input-border: #4c5566;
+  --grid: #2c3544;
+  --prospects: #656e7d;
+  --leads: #80899a;
+  --customers: #b7bdc9;
+  --track: #4a5666;
+  --text: #f1f3f7;
+  --text-soft: #d3d8e0;
+  --text-muted: #8d97a6;
+  --text-dark: #141c2b;
+  --error: #ffb4ab;
+  --focus: #9ecbff;
+
+  color-scheme: dark;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  background: #131a2a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(165deg, #131a2a, #1d2738 55%, #161f30);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Layout */
+
+.app {
+  display: grid;
+  grid-template-columns: 295px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+  padding: 31px 19px 15px 11px;
+}
+
+.panel {
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  background: linear-gradient(160deg, var(--panel-from), var(--panel-to));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.main {
+  display: grid;
+  gap: 24px;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 24px;
+  padding: 24px;
+}
+
+.cards {
+  display: grid;
+  grid-column: 2;
+  gap: 16px;
+}
+
+/* Logo */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  margin: 0 0 21px 1px;
+  font-family: Montserrat, 'Segoe UI', sans-serif;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  color: #cdd3dd;
+}
+
+.logo strong {
+  font-weight: 700;
+  color: #465769;
+}
+
+.logo__icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+/* Sidebar fields */
+
+.sidebar {
+  display: grid;
+  gap: 28px;
+  padding: 24px 24px 32px;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--text-soft);
+}
+
+.field label {
+  margin-bottom: 9px;
+}
+
+.field input,
+.field select {
+  display: block;
+  width: 100%;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  background: var(--input);
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.field__error {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--error);
+}
+
+.select,
+.money {
+  position: relative;
+}
+
+.field select {
+  height: 46px;
+  padding: 0 36px 0 16px;
+  appearance: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.select--with-icon select {
+  padding-left: 44px;
+}
+
+.flag {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  width: 20px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.select__arrows {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  width: 12px;
+  height: 18px;
+  fill: none;
+  stroke: var(--text-soft);
+  stroke-width: 1.500;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.money__symbol {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  font-size: 15px;
+  line-height: 42px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.money input {
+  padding-left: 32px;
+  appearance: textfield;
+}
+
+.money input::-webkit-inner-spin-button,
+.money input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+/* Chart */
+
+.chart {
+  position: relative;
+  min-width: 0;
+}
+
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.chart text {
+  font-size: 10px;
+  fill: var(--text);
+}
+
+.chart__grid {
+  stroke: var(--grid);
+}
+
+.chart__tick {
+  stroke: var(--text-soft);
+}
+
+.chart__hit-area {
+  fill: transparent;
+}
+
+.chart__bar--prospects {
+  fill: var(--prospects);
+}
+
+.chart__bar--leads {
+  fill: var(--leads);
+}
+
+.chart__bar--customers {
+  fill: var(--customers);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  padding: 8px 7px;
+  border: 1px solid var(--customers);
+  background: var(--prospects);
+  font-size: 13px;
+  line-height: 13px;
+  white-space: nowrap;
+  color: #fff;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tooltip::before {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--customers);
+  border-width: 0 0 1px 1px;
+  background: var(--prospects);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.tooltip--shifted::before {
+  display: none;
+}
+
+/* Result cards */
+
+.card {
+  --shine: #747e8a;
+
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 128px;
+  padding: 15px 16px 16px;
+  border-radius: 8px;
+  background: linear-gradient(100deg, var(--base) 10%, var(--shine) 45%, var(--base) 85%);
+  color: #fff;
+}
+
+.card--prospects {
+  --base: var(--prospects);
+}
+
+.card--leads {
+  --base: var(--leads);
+  --shine: #8e96a3;
+}
+
+.card--customers {
+  --base: var(--customers);
+  --shine: #bec4d0;
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background: rgb(60 72 90 / 45%);
+}
+
+.card__icon svg {
+  width: 18px;
+  height: 18px;
+  fill: #fff;
+}
+
+.card h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--text-dark);
+}
+
+.card__share {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.card__count {
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 41px;
+}
+
+.card__share,
+.card__count {
+  text-shadow: 0 2px 4px rgb(20 28 43 / 45%);
+}
+
+.card__progress {
+  overflow: hidden;
+  height: 12px;
+  margin-top: auto;
+  border-radius: 6px;
+  background: var(--track);
+}
+
+.card__progress div {
+  height: 100%;
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* Response rate sliders */
+
+.rates {
+  display: grid;
+  gap: 19px;
+  padding: 24px 24px 28px;
+}
+
+.rate__track {
+  position: relative;
+  height: 30px;
+  margin: 7px 8px 0;
+}
+
+.rate__track::before,
+.rate__track::after {
+  position: absolute;
+  top: 8px;
+  left: 0;
+  height: 14px;
+  border-radius: 7px;
+  content: '';
+}
+
+.rate__track::before {
+  width: 100%;
+  background: var(--track);
+}
+
+.rate__track::after {
+  width: var(--fill);
+  background: var(--customers);
+}
+
+/* The input is one thumb wider than the track, so the thumb's center lines up with the fill. */
+.rate input {
+  position: absolute;
+  z-index: 1;
+  left: -15px;
+  width: calc(100% + 30px);
+  height: 30px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+
+.rate input:focus-visible {
+  outline: none;
+}
+
+.rate input::-webkit-slider-runnable-track {
+  height: 30px;
+  background: none;
+}
+
+.rate input::-webkit-slider-thumb {
+  width: 30px;
+  height: 30px;
+  border: 4px solid var(--customers);
+  border-radius: 50%;
+  appearance: none;
+  background: #fff;
+}
+
+.rate input::-moz-range-track {
+  background: none;
+}
+
+.rate input::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border: 4px solid var(--customers);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.rate input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.rate input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.rate__value {
+  display: block;
+  margin: 0 8px;
+  text-align: right;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-soft);
+}
+
+/* Narrower windows */
+
+@media (max-width: 1099px) {
+  .results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cards {
+    grid-column: 1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 1099px) and (min-width: 700px) {
+  .app {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .sidebar {
+    padding: 20px 16px 24px;
+  }
+
+  .results {
+    padding: 16px;
+  }
+
+  .cards {
+    gap: 8px;
+  }
+
+  .card {
+    padding: 14px 12px;
+  }
+
+  /* The title moves below the icon and percentage, because the cards are narrow. */
+  .card__header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .card h2 {
+    flex: 1 0 100%;
+    order: 1;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .card__count {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}
+
+@media (max-width: 699px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px 12px;
+  }
+
+  .results {
+    padding: 16px;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

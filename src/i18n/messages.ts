@@ -1,0 +1,93 @@
+/** Interface text. The wording is specified in docs/ui.md. */
+
+import type { ErrorCode } from '../domain/calculator';
+
+export type Language = 'en' | 'bg';
+export type Currency = 'USD' | 'EUR';
+
+export const LANGUAGES: Record<Language, string> = {
+  en: 'English',
+  bg: 'Български',
+};
+
+export const CURRENCY_SYMBOLS: Record<Currency, string> = {
+  USD: '$',
+  EUR: '€',
+};
+
+export interface Messages {
+  language: string;
+  currency: string;
+  currencies: Record<Currency, string>;
+  campaignStart: string;
+  campaignEnd: string;
+  totalRevenue: string;
+  averageOrderValue: string;
+  leadResponseRate: string;
+  prospectResponseRate: string;
+  prospects: string;
+  leads: string;
+  customers: string;
+  months: string;
+  chartLabel: string;
+  monthNumber: (month: number) => string;
+  people: (count: string) => string;
+  errors: Record<ErrorCode, string>;
+}
+
+export const MESSAGES: Record<Language, Messages> = {
+  en: {
+    language: 'Language',
+    currency: 'Currency',
+    currencies: { USD: 'US Dollar', EUR: 'Euro' },
+    campaignStart: 'Campaign Start',
+    campaignEnd: 'Campaign End',
+    totalRevenue: 'Total Revenue',
+    averageOrderValue: 'Avg. Order Value',
+    leadResponseRate: 'Lead Response Rate',
+    prospectResponseRate: 'Prospect Response Rate',
+    prospects: 'Prospects',
+    leads: 'Leads',
+    customers: 'Customers',
+    months: 'Months',
+    chartLabel: 'People needed by month',
+    monthNumber: (month) => `Month #${month}`,
+    people: (count) => `${count} people`,
+    errors: {
+      invalidDate: 'Enter a valid date',
+      endNotAfterStart: 'The end date must be after the start date',
+      campaignTooLong: 'The campaign can last up to 120 months',
+      resultTooLarge: 'These values give too many people to show',
+      mustNotBeNegative: 'Enter 0 or more',
+      mustBePositive: 'Enter a number greater than 0',
+      invalidRate: 'Enter a number greater than 0',
+    },
+  },
+  bg: {
+    language: 'Език',
+    currency: 'Валута',
+    currencies: { USD: 'Щатски долар', EUR: 'Евро' },
+    campaignStart: 'Начало на кампанията',
+    campaignEnd: 'Край на кампанията',
+    totalRevenue: 'Общи приходи',
+    averageOrderValue: 'Средна стойност на поръчка',
+    leadResponseRate: 'Процент на отговор от лийдове',
+    prospectResponseRate: 'Процент на отговор от потенциални клиенти',
+    prospects: 'Потенциални клиенти',
+    leads: 'Лийдове',
+    customers: 'Клиенти',
+    months: 'Месеци',
+    chartLabel: 'Необходими хора по месеци',
+    monthNumber: (month) => `Месец №${month}`,
+    people: (count) => `${count} души`,
+    errors: {
+      invalidDate: 'Въведете валидна дата',
+      endNotAfterStart: 'Крайната дата трябва да е след началната',
+      campaignTooLong: 'Кампанията може да продължи до 120 месеца',
+      resultTooLarge: 'Тези стойности дават твърде много хора за показване',
+      mustNotBeNegative: 'Въведете 0 или повече',
+      mustBePositive: 'Въведете число, по-голямо от 0',
+      invalidRate: 'Въведете число, по-голямо от 0',
+    },
+  },
+};
