@@ -42,6 +42,35 @@ describe('App', () => {
     expect([card('Prospects'), card('Leads'), card('Customers')]).toEqual(['–', '–', '–']);
   });
 
+  it('shows the tooltip from the picture for month 3', () => {
+    const row = screen.getByRole('img', {
+      name: 'Month #3, Prospects: 63, Leads: 13, Customers: 5',
+    });
+    expect(screen.queryByText('Month #3')).toBeNull();
+
+    fireEvent.focus(row);
+    expect(screen.getByText('Month #3')).toBeTruthy();
+    expect(screen.getByText('Prospects: 63')).toBeTruthy();
+
+    fireEvent.blur(row);
+    expect(screen.queryByText('Month #3')).toBeNull();
+  });
+
+  it('moves between months with the arrow keys', () => {
+    const rows = screen.getAllByRole('img');
+    expect(rows).toHaveLength(6);
+    rows[0]!.focus();
+    fireEvent.keyDown(rows[0]!, { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(rows[1]);
+    fireEvent.keyDown(rows[1]!, { key: 'End' });
+    expect(document.activeElement).toBe(rows[5]);
+  });
+
+  it('shows no bars while an input is invalid', () => {
+    change('Total Revenue', '');
+    expect(screen.queryAllByRole('img')).toHaveLength(0);
+  });
+
   it('switches to Bulgarian, including error messages', () => {
     change('Campaign End', '2026-05-08');
     change('Language', 'bg');

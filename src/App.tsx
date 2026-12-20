@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { DateField, MoneyField, SelectField } from './components/fields';
 import { Flag, FolderIcon, FunnelIcon, PersonIcon, TrophyIcon } from './components/icons';
+import { MonthlyChart } from './components/MonthlyChart';
 import { RateSlider } from './components/RateSlider';
 import { ResultCard } from './components/ResultCard';
 import { evaluate, STARTING_INPUTS, type Field, type Inputs } from './domain/calculator';
@@ -95,6 +96,7 @@ export function App() {
 
       <main className="main">
         <div className="panel results">
+          <MonthlyChart months={results?.months ?? []} language={language} />
           <div className="cards">
             {CARDS.map(({ kind, icon }) => (
               <ResultCard
