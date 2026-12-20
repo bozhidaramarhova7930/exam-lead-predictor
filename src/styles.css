@@ -215,6 +215,78 @@ label {
   appearance: none;
 }
 
+/* Chart */
+
+.chart {
+  position: relative;
+  min-width: 0;
+}
+
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.chart text {
+  font-size: 10px;
+  fill: var(--text);
+}
+
+.chart__grid {
+  stroke: var(--grid);
+}
+
+.chart__tick {
+  stroke: var(--text-soft);
+}
+
+.chart__hit-area {
+  fill: transparent;
+}
+
+.chart__bar--prospects {
+  fill: var(--prospects);
+}
+
+.chart__bar--leads {
+  fill: var(--leads);
+}
+
+.chart__bar--customers {
+  fill: var(--customers);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  padding: 8px 7px;
+  border: 1px solid var(--customers);
+  background: var(--prospects);
+  font-size: 13px;
+  line-height: 13px;
+  white-space: nowrap;
+  color: #fff;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.tooltip::before {
+  position: absolute;
+  top: calc(50% - 4px);
+  left: -5px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--customers);
+  border-width: 0 0 1px 1px;
+  background: var(--prospects);
+  content: '';
+  transform: rotate(45deg);
+}
+
+.tooltip--shifted::before {
+  display: none;
+}
+
 /* Result cards */
 
 .card {
