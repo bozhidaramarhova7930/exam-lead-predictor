@@ -11,6 +11,16 @@ export function axisTicks(max: number, targetCount: number): number[] {
   return Array.from({ length: Math.floor(max / step) + 1 }, (_, index) => index * step);
 }
 
+/** As many ticks as fit, up to about six, without their labels overlapping. */
+export function fittingTicks(max: number, plotWidth: number, labelWidth: number): number[] {
+  for (let targetCount = 6; targetCount > 0; targetCount--) {
+    const ticks = axisTicks(max, targetCount);
+    const spacing = ((ticks[1] ?? Infinity) / max) * plotWidth;
+    if (spacing >= labelWidth) return ticks;
+  }
+  return [0];
+}
+
 /** How many months apart the month labels must be, so that they do not overlap. */
 export function monthLabelStep(rowHeight: number, labelHeight: number): number {
   return [1, 2, 5, 10, 20].find((step) => step * rowHeight >= labelHeight) ?? 50;
