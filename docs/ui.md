@@ -24,7 +24,7 @@ Responsive behavior (decision 5):
 | Window width | Layout |
 |---|---|
 | 1100 px and up | As in the picture |
-| 700 to 1099 px | Cards move below the chart, in one row |
+| 700 to 1099 px | Cards move below the chart, in one row, with smaller text |
 | Below 700 px | Everything in one column: inputs, chart, cards, sliders |
 
 The page must not scroll sideways at any width from 320 px up.
@@ -75,7 +75,7 @@ Leads: 13
 Customers: 5
 ```
 
-The tooltip must also appear when a row is focused with the keyboard or tapped, and stay inside the window.
+The tooltip must also appear when a row is focused with the keyboard or tapped, and stay inside the window. The Tab key reaches the chart once; the arrow, Home and End keys then move between months, and Escape leaves.
 
 ## Cards
 
