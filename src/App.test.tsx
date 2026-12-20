@@ -76,8 +76,21 @@ describe('App', () => {
     change('Language', 'bg');
 
     expect(document.documentElement.lang).toBe('bg');
-    expect(screen.getByLabelText('Общи приходи')).toBeTruthy();
+    expect(screen.getByLabelText('Общ оборот')).toBeTruthy();
     expect(screen.getByRole('alert').textContent).toBe('Крайната дата трябва да е след началната');
+  });
+
+  it('uses the Bulgarian terms of the task for leads and their rate', () => {
+    change('Language', 'bg');
+    expect([card('Проспекти'), card('Потенциални клиенти'), card('Клиенти')]).toEqual([
+      '125',
+      '25',
+      '10',
+    ]);
+
+    // Formula 02: 10 customers * 100 / 50 = 20 leads
+    change('Процент на отговорите от потенциални клиенти', '50');
+    expect(card('Потенциални клиенти')).toBe('20');
   });
 
   it('changes only the symbol when the currency changes', () => {
