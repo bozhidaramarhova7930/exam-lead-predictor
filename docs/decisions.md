@@ -37,6 +37,8 @@ Status is **Confirmed** (chosen by the project owner) or **Assumed** (a default 
 | 14 | Starting values | The values shown in the picture | Confirmed | 2026-12-20 |
 | 15 | Longest campaign | 120 months, about 10 years | Assumed | 2026-12-20 |
 | 16 | Very large results | Shown as an error instead of an inexact number | Assumed | 2026-12-20 |
+| 17 | Bulgarian terms | As in the task's formulas 01 and 02: leads are "потенциални клиенти", revenue is "оборот" | Confirmed | 2026-12-20 |
+| 18 | Bulgarian word for prospects | "Проспекти", because the known formulas do not name this group | Assumed | 2026-12-20 |
 
 ## Out of scope
 

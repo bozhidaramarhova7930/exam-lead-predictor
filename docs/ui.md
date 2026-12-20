@@ -83,7 +83,7 @@ Each card shows an icon, a title, a percentage, a large number and a progress ba
 
 ## Text
 
-The Bulgarian text is a first draft for the project owner to review. The name LeadPredictor is not translated.
+The Bulgarian terms follow the project owner's task where it names them (decisions 17 and 18). The rest is a draft for the owner to review. In Bulgarian, "потенциални клиенти" always means leads, never prospects. The name LeadPredictor is not translated.
 
 | English | Bulgarian |
 |---|---|
@@ -93,12 +93,12 @@ The Bulgarian text is a first draft for the project owner to review. The name Le
 | Euro | Евро |
 | Campaign Start | Начало на кампанията |
 | Campaign End | Край на кампанията |
-| Total Revenue | Общи приходи |
-| Avg. Order Value | Средна стойност на поръчка |
-| Lead Response Rate | Процент на отговор от лийдове |
-| Prospect Response Rate | Процент на отговор от потенциални клиенти |
-| Prospects | Потенциални клиенти |
-| Leads | Лийдове |
+| Total Revenue | Общ оборот |
+| Avg. Order Value | Средна стойност на поръчката |
+| Lead Response Rate | Процент на отговорите от потенциални клиенти |
+| Prospect Response Rate | Процент на отговорите от проспекти |
+| Prospects | Проспекти |
+| Leads | Потенциални клиенти |
 | Customers | Клиенти |
 | Months | Месеци |
 | Month #3 | Месец №3 |
