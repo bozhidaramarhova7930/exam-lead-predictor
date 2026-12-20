@@ -2,10 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from
 import type { MonthResult } from '../domain/calculator';
 import { formatNumber, formatPeople } from '../i18n/format';
 import { MESSAGES, type Language } from '../i18n/messages';
-import { axisTicks, monthLabelStep } from './chartScale';
+import { fittingTicks, monthLabelStep } from './chartScale';
 
 const HEIGHT = 416;
-const MARGIN = { top: 22, right: 17, bottom: 42, left: 27 };
+const MARGIN = { top: 22, right: 17, bottom: 42 };
 const PLOT_HEIGHT = HEIGHT - MARGIN.top - MARGIN.bottom;
 const PLOT_BOTTOM = MARGIN.top + PLOT_HEIGHT;
 
@@ -27,21 +27,23 @@ export function MonthlyChart({ months, language }: MonthlyChartProps) {
   const container = useRef<HTMLDivElement>(null);
   const rows = useRef<(SVGGElement | null)[]>([]);
   const width = useWidth(container, 541);
-  const [hovered, setHovered] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
+  // The row with the tooltip: whichever was pointed at or focused last.
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
-  const plotWidth = Math.max(0, width - MARGIN.left - MARGIN.right);
+  // Leaves room for two- and three-digit month numbers next to the axis title.
+  const left = 20 + 7 * String(months.length).length;
+  const plotWidth = Math.max(0, width - left - MARGIN.right);
   const max = months.at(-1)?.prospects ?? 0;
-  const x = (people: number) => MARGIN.left + (max > 0 ? (people / max) * plotWidth : 0);
+  const x = (people: number) => left + (max > 0 ? (people / max) * plotWidth : 0);
 
   const longestLabel = text.people(formatNumber(Math.round(max), language)).length;
-  const ticks = axisTicks(max, Math.min(6, Math.floor(plotWidth / (longestLabel * 6 + 12))));
+  const ticks = fittingTicks(max, plotWidth, longestLabel * 5.6 + 8);
 
   const rowHeight = PLOT_HEIGHT / Math.max(1, months.length);
   const rowCenter = (index: number) => MARGIN.top + rowHeight * (index + 0.5);
   const labelStep = monthLabelStep(rowHeight, 14);
 
-  const activeIndex = hovered ?? focused;
   const active = activeIndex === null ? undefined : months[activeIndex];
   // Only one row is a tab stop. The arrow keys move between rows.
   const tabStop = focused !== null && focused < months.length ? focused : 0;
@@ -84,7 +86,7 @@ export function MonthlyChart({ months, language }: MonthlyChartProps) {
           ))}
           {months.map(({ month }, index) =>
             month % labelStep === 0 ? (
-              <g key={month} transform={`translate(${MARGIN.left} ${rowCenter(index)})`}>
+              <g key={month} transform={`translate(${left} ${rowCenter(index)})`}>
                 <line className="chart__grid" x2={plotWidth} />
                 <line className="chart__tick" x1={-5} />
                 <text x={-8} dy="0.35em" textAnchor="end">
@@ -111,15 +113,21 @@ export function MonthlyChart({ months, language }: MonthlyChartProps) {
             role="img"
             aria-label={describe(month).join(', ')}
             tabIndex={index === tabStop ? 0 : -1}
-            onPointerEnter={() => setHovered(index)}
-            onPointerLeave={() => setHovered(null)}
-            onFocus={() => setFocused(index)}
-            onBlur={() => setFocused(null)}
+            onPointerEnter={() => setActiveIndex(index)}
+            onPointerLeave={() => setActiveIndex(focused)}
+            onFocus={() => {
+              setFocused(index);
+              setActiveIndex(index);
+            }}
+            onBlur={() => {
+              setFocused(null);
+              setActiveIndex(null);
+            }}
             onKeyDown={(event) => handleKeyDown(event, index)}
           >
             <rect
               className="chart__hit-area"
-              x={MARGIN.left}
+              x={left}
               y={rowCenter(index) - rowHeight / 2}
               width={plotWidth}
               height={rowHeight}
@@ -128,9 +136,9 @@ export function MonthlyChart({ months, language }: MonthlyChartProps) {
               <rect
                 key={kind}
                 className={`chart__bar chart__bar--${kind}`}
-                x={MARGIN.left}
+                x={left}
                 y={rowCenter(index) - (rowHeight * size) / 2}
-                width={x(month[kind]) - MARGIN.left}
+                width={x(month[kind]) - left}
                 height={rowHeight * size}
               />
             ))}
