@@ -7,7 +7,7 @@ The formulas are inferred from `Picture1.png`, which shows results but no formul
 | Input | Starting value | Valid when |
 |---|---|---|
 | Campaign Start | 2026-05-08 | A real date |
-| Campaign End | 2026-11-04 | A real date after the start |
+| Campaign End | 2026-11-04 | A real date after the start, at most 120 months later |
 | Total Revenue | 10000 | 0 or more |
 | Avg. Order Value | 1000 | More than 0 |
 | Lead Response Rate | 40% | 0.01% to 100% |
@@ -58,6 +58,8 @@ While any input is invalid:
 - Show the chart without bars.
 - Never show `NaN`, `Infinity` or a negative number.
 
+If the number of prospects is too large for JavaScript to count exactly (above 9007199254740991), show an error under Total Revenue.
+
 A revenue of 0 is valid and gives 0 people. The chart must still draw without dividing by zero.
 
 ## Test values
@@ -79,6 +81,8 @@ Also test:
 | 100 days | 4 months |
 | 1 day | 1 month |
 | End date equal to or before the start | Invalid |
+| 3600 days | 120 months |
+| 3601 days | Invalid |
 | Revenue 10000, order value 3000 | 4 customers |
 | Revenue 0 | 0 people in every month |
 | Order value 0 | Invalid |

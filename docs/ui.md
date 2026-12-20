@@ -105,6 +105,8 @@ The Bulgarian text is a first draft for the project owner to review. The name Le
 | 20 people | 20 души |
 | Enter a valid date | Въведете валидна дата |
 | The end date must be after the start date | Крайната дата трябва да е след началната |
+| The campaign can last up to 120 months | Кампанията може да продължи до 120 месеца |
+| These values give too many people to show | Тези стойности дават твърде много хора за показване |
 | Enter 0 or more | Въведете 0 или повече |
 | Enter a number greater than 0 | Въведете число, по-голямо от 0 |
 
