@@ -21,7 +21,7 @@ The calculations are separate from the interface, so they can be tested without 
 ```
 src/
   domain/       formulas, validation and month values; no React imports
-  i18n/         English and Bulgarian text, number formatting
+  i18n/         English, Bulgarian and German text, number formatting
   components/   input fields, sliders, cards and chart
   App.tsx       holds the inputs and passes results to the components
 ```

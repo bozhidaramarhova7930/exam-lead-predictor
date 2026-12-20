@@ -22,7 +22,7 @@ Status is **Confirmed** (chosen by the project owner) or **Assumed** (a default 
 | # | Topic | Decision | Status | Date |
 |---|---|---|---|---|
 | 1 | Technology | React | Confirmed | 2026-12-20 |
-| 2 | Languages | English and Bulgarian | Confirmed | 2026-12-20 |
+| 2 | Languages | English, Bulgarian and German | Confirmed | 2026-12-20 |
 | 3 | Currencies | USD and EUR for now | Confirmed | 2026-12-20 |
 | 4 | Partial months | Round up | Confirmed | 2026-12-20 |
 | 5 | Screen sizes | Responsive layout, no separate phone design | Confirmed | 2026-12-20 |
@@ -39,6 +39,7 @@ Status is **Confirmed** (chosen by the project owner) or **Assumed** (a default 
 | 16 | Very large results | Shown as an error instead of an inexact number | Assumed | 2026-12-20 |
 | 17 | Bulgarian terms | As in the task's formulas 01 and 02: leads are "потенциални клиенти", revenue is "оборот" | Confirmed | 2026-12-20 |
 | 18 | Bulgarian word for prospects | "Проспекти", because the known formulas do not name this group | Assumed | 2026-12-20 |
+| 19 | German terms | Prospects are "Interessenten", leads are "Leads", customers are "Kunden" | Assumed | 2026-12-20 |
 
 ## Out of scope
 
