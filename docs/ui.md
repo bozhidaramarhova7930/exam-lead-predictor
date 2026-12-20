@@ -50,7 +50,7 @@ Cards have a soft lighter band across the middle. Card numbers, percentages and 
 
 ## Inputs
 
-- **Language:** English or Bulgarian, with a flag. Draw the flags as SVG, because Windows does not show flag emoji.
+- **Language:** English, Bulgarian or German, with a flag. Draw the flags as SVG, because Windows does not show flag emoji.
 - **Currency:** `$ US Dollar` or `€ Euro`. The symbol also appears inside the two money fields.
 - **Dates:** the browser's own date inputs. The browser chooses the date format, so it may differ from `08-May-2026` in the picture.
 - **Sliders:** the track covers 0 to 100%, in steps of 0.01%, with the value below on the right.
@@ -83,35 +83,37 @@ Each card shows an icon, a title, a percentage, a large number and a progress ba
 
 ## Text
 
-The Bulgarian terms follow the project owner's task where it names them (decisions 17 and 18). The rest is a draft for the owner to review. In Bulgarian, "потенциални клиенти" always means leads, never prospects. The name LeadPredictor is not translated.
+The Bulgarian terms follow the project owner's task where it names them (decisions 17 and 18). The rest is a draft for the owner to review. In Bulgarian, "потенциални клиенти" always means leads, never prospects. The German text is also a draft for the owner to review (decision 19). The name LeadPredictor is not translated.
 
-| English | Bulgarian |
-|---|---|
-| Language | Език |
-| Currency | Валута |
-| US Dollar | Щатски долар |
-| Euro | Евро |
-| Campaign Start | Начало на кампанията |
-| Campaign End | Край на кампанията |
-| Total Revenue | Общ оборот |
-| Avg. Order Value | Средна стойност на поръчката |
-| Lead Response Rate | Процент на отговорите от потенциални клиенти |
-| Prospect Response Rate | Процент на отговорите от проспекти |
-| Prospects | Проспекти |
-| Leads | Потенциални клиенти |
-| Customers | Клиенти |
-| Months | Месеци |
-| Month #3 | Месец №3 |
-| 20 people | 20 души |
-| People needed by month (read by screen readers) | Необходими хора по месеци |
-| Enter a valid date | Въведете валидна дата |
-| The end date must be after the start date | Крайната дата трябва да е след началната |
-| The campaign can last up to 120 months | Кампанията може да продължи до 120 месеца |
-| These values give too many people to show | Тези стойности дават твърде много хора за показване |
-| Enter 0 or more | Въведете 0 или повече |
-| Enter a number greater than 0 | Въведете число, по-голямо от 0 |
+| English | Bulgarian | German |
+|---|---|---|
+| Language | Език | Sprache |
+| Currency | Валута | Währung |
+| US Dollar | Щатски долар | US-Dollar |
+| Euro | Евро | Euro |
+| Campaign Start | Начало на кампанията | Kampagnenbeginn |
+| Campaign End | Край на кампанията | Kampagnenende |
+| Total Revenue | Общ оборот | Gesamtumsatz |
+| Avg. Order Value | Средна стойност на поръчката | Durchschn. Bestellwert |
+| Lead Response Rate | Процент на отговорите от потенциални клиенти | Antwortquote der Leads |
+| Prospect Response Rate | Процент на отговорите от проспекти | Antwortquote der Interessenten |
+| Prospects | Проспекти | Interessenten |
+| Leads | Потенциални клиенти | Leads |
+| Customers | Клиенти | Kunden |
+| Months | Месеци | Monate |
+| Month #3 | Месец №3 | Monat 3 |
+| 20 people | 20 души | 20 Personen |
+| People needed by month (read by screen readers) | Необходими хора по месеци | Benötigte Personen nach Monat |
+| Enter a valid date | Въведете валидна дата | Geben Sie ein gültiges Datum ein |
+| The end date must be after the start date | Крайната дата трябва да е след началната | Das Enddatum muss nach dem Startdatum liegen |
+| The campaign can last up to 120 months | Кампанията може да продължи до 120 месеца | Die Kampagne kann höchstens 120 Monate dauern |
+| These values give too many people to show | Тези стойности дават твърде много хора за показване | Diese Werte ergeben zu viele Personen für die Anzeige |
+| Enter 0 or more | Въведете 0 или повече | Geben Sie 0 oder mehr ein |
+| Enter a number greater than 0 | Въведете число, по-голямо от 0 | Geben Sie eine Zahl größer als 0 ein |
 
-Language names stay in their own language in the menu: English, Български.
+Language names stay in their own language in the menu: English, Български, Deutsch.
+
+Numbers use the separators of the chosen language, such as 12.5% in English and 12,5% in Bulgarian and German. The percent sign follows the number without a space in every language, as in the picture.
 
 ## Accessibility
 

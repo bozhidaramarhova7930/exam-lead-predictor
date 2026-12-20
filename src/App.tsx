@@ -15,7 +15,7 @@ import {
 } from './i18n/messages';
 
 const NO_VALUE = '–';
-const LANGUAGE_CODES: Language[] = ['en', 'bg'];
+const LANGUAGE_CODES: Language[] = ['en', 'bg', 'de'];
 const CURRENCY_CODES: Currency[] = ['USD', 'EUR'];
 const CARDS = [
   { kind: 'prospects', icon: <FolderIcon /> },
